@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "936b8283d3926abbe1c00378532cee572a809488f1ce4e2f8f4e52e3f12ec81f",
-      "source": {
-        "revision": "57f8a39defc889071ae21efaf0af0541513cbee8",
-        "path": "README.md",
-        "sha256": "8c17c9c0cef65d8c9f27ba67567f200e6ccdf19b2348134368d64b7ab351770f",
-        "authors": [
-          "T. Wilde"
-        ],
-        "locator": "ConjectureBench, kourovka-main-19-108, statement.text, lines 1 to 3 before the signature",
-        "prior_credit": "T. Wilde posed Problem 19.108 in the Kourovka Notebook. His paper on character supports establishes the assertion for groups of nilpotency class at most three and for groups of order at most the ninth power of the prime. Bespoke Labs supplies the catalog entry."
-      },
       "reading": {
         "en": {
           "statement": "Let $p$ be an odd prime, $P$ a finite $p$-group and $\\chi$ an irreducible complex character of $P$. If $x\\in P$ and $\\chi(x)\\ne 0$, must the order of $x$ divide $|P|/\\chi(1)^2$?",
@@ -35,7 +23,43 @@
           "title": "有限 p 群不可约特征标支集中的元素阶",
           "value": "当特征标在某个元素上非零时，该元素的阶与特征标次数的平方相乘，所得的数是否总能整除群阶？"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The prime two is excluded. The degree is positive by irreducibility. The character may be nonfaithful, as in Wilde's Theorem B(4). The faithfulness hypotheses in B(1) and B(2) apply only to those parts. A counterexample must satisfy both restrictions in Theorem C. The target itself places no lower bound on the group order or degree and no upper bound on the nilpotency class.",
+        "correspondence": {
+          "conclusion": "The product of the element order and the square of the character degree divides the group order.",
+          "correspondence": "The typeset Notebook places 2 above the degree. For a positive degree d and element order m, divisibility of the quotient by m means the group order equals m times d squared times an integer. The product form avoids any rounded division.",
+          "definitions": "An irreducible complex character is the trace character of a finite-dimensional irreducible complex representation. Its value at the identity is the complex dimension of the representation.",
+          "hypotheses": "Write $\\chi(1)$ for the degree of the character, the dimension of a representation affording it. The divisibility condition means that $\\operatorname{ord}(x)\\chi(1)^2$ divides $|P|$. The character may have a nontrivial kernel.",
+          "reviewer": "site-review-N2VHSTJ19G_qzghYODxp-rwy7Efyp82eMxWs2bFfiDw",
+          "scope": "Every prime, group, irreducible representation and element satisfying the conditions is quantified. Different equivalent representations give the same character.",
+          "source_statement": "Let P be a finite p-group, where p is an odd prime. Let χ be a complex\nirreducible character of P . If χ(x) ̸= 0 for some x ∈ P , is it true that the order of x\nmust divide |P |/χ(1)2 ?"
+        },
+        "dependencies": "Mathlib IsPGroup, Representation.IsIrreducible, Representation.character, Module.finrank, orderOf and Nat.card.",
+        "domains": "All finite groups of prime-power order for odd primes, including the trivial group. Representations are finite dimensional over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "4ee56201bcda185a5799105fcce9d00246fb57ee3e59cbe2aac167761107601b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8bbf6a01f08b4508cee1316ff0b941f26932bd36a0dc224afc7ef2186bda6bca"
+        },
+        "nonvacuity": "The trivial character of a cyclic group of odd prime order is nonzero at a generator. In this case the order equals the group order.",
+        "preparer": "site-publication-57f8a39defc889071ae21efaf0af0541513cbee8",
+        "reviewer": "site-review-N2VHSTJ19G_qzghYODxp-rwy7Efyp82eMxWs2bFfiDw",
+        "source_sha256": "8c17c9c0cef65d8c9f27ba67567f200e6ccdf19b2348134368d64b7ab351770f",
+        "target_digest": "936b8283d3926abbe1c00378532cee572a809488f1ce4e2f8f4e52e3f12ec81f"
+      },
+      "source": {
+        "authors": [
+          "T. Wilde"
+        ],
+        "locator": "ConjectureBench, kourovka-main-19-108, statement.text, lines 1 to 3 before the signature",
+        "path": "README.md",
+        "prior_credit": "T. Wilde posed Problem 19.108 in the Kourovka Notebook. His paper on character supports establishes the assertion for groups of nilpotency class at most three and for groups of order at most the ninth power of the prime. Bespoke Labs supplies the catalog entry.",
+        "revision": "57f8a39defc889071ae21efaf0af0541513cbee8",
+        "sha256": "8c17c9c0cef65d8c9f27ba67567f200e6ccdf19b2348134368d64b7ab351770f"
+      },
+      "state": "ready",
+      "target_digest": "936b8283d3926abbe1c00378532cee572a809488f1ce4e2f8f4e52e3f12ec81f"
     }
   }
 }

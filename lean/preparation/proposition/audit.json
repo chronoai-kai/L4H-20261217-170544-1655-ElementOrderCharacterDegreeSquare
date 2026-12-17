@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At two the oddness premise fails, as required.",
+      "clause": "prime",
+      "conclusion": "The conclusion is required uniformly for all odd primes.",
+      "definitions": "Primality supplies a prime base for the element orders.",
+      "dependencies": "Nat.Prime and Odd have their usual meanings on naturals.",
+      "hypotheses": "Oddness excludes the even prime explicitly.",
+      "nonvacuity": "Three is prime and satisfies the oddness predicate.",
+      "quantifiers": "The natural number p is universally quantified before the group.",
+      "scope_and_credit": "Both conditions reflect the first sentence of 19.108.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The group with one element is included here.",
+      "clause": "finite",
+      "conclusion": "The cardinal in the conclusion is that of the finite carrier.",
+      "definitions": "Finite expresses that the carrier admits a finite enumeration.",
+      "dependencies": "Mathlib Finite provides the needed finiteness for Nat.card.",
+      "hypotheses": "There is no fixed upper bound on the group size.",
+      "nonvacuity": "The cyclic group of order three is a finite example.",
+      "quantifiers": "Every finite carrier with a group law is tested.",
+      "scope_and_credit": "The finite domain agrees with the initial qualifier of the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial group has cardinality the zeroth power of p.",
+      "clause": "group",
+      "conclusion": "The group size in the bound is consequently a power of p.",
+      "definitions": "IsPGroup requires a power of p to annihilate each element.",
+      "dependencies": "Mathlib GroupTheory.PGroup supplies the elementwise predicate.",
+      "hypotheses": "In a finite group this agrees with having prime power cardinality by Cauchy.",
+      "nonvacuity": "Every element of a cyclic group of order p has order dividing p.",
+      "quantifiers": "The same p applies to each element of the chosen group.",
+      "scope_and_credit": "The source does not impose a nilpotence class restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero space cannot furnish an irreducible character.",
+      "clause": "complex",
+      "conclusion": "Its complex dimension appears squared in the divisibility test.",
+      "definitions": "A complex module with additive group structure is a complex vector space.",
+      "dependencies": "The complex field supplies scalar multiplication and trace values.",
+      "hypotheses": "Finite dimension ensures that traces and degrees are defined.",
+      "nonvacuity": "The complex line carries the trivial representation.",
+      "quantifiers": "The vector space varies independently of the chosen finite group.",
+      "scope_and_credit": "Complex scalars are explicit in the second sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An irreducible one dimensional representation remains allowed.",
+      "clause": "irreducible",
+      "conclusion": "Its trace character and dimension determine the tested bound.",
+      "definitions": "An irreducible module is nonzero and has no proper nonzero invariant subspace.",
+      "dependencies": "Representation.IsIrreducible expresses simplicity of the associated module.",
+      "hypotheses": "The action is allowed to have a nontrivial kernel.",
+      "nonvacuity": "The trivial action on the complex line is irreducible.",
+      "quantifiers": "All representations on these spaces satisfying irreducibility are covered.",
+      "scope_and_credit": "Every complex irreducible character is afforded by such a representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the identity the trace equals the positive degree.",
+      "clause": "support",
+      "conclusion": "At a zero of the character there is no divisibility demand.",
+      "definitions": "The character evaluates to the trace of the action of that element.",
+      "dependencies": "Representation.character supplies the trace over the complex field.",
+      "hypotheses": "Only nonvanishing character values trigger the conclusion.",
+      "nonvacuity": "The trivial character takes value one at every element.",
+      "quantifiers": "The nonzero test refers to the very element whose order is measured.",
+      "scope_and_credit": "The nonzero sign agrees with the typeset version of paragraph 1097.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity belongs to every group and is covered.",
+      "clause": "element",
+      "conclusion": "The quantified element remains fixed in the order expression.",
+      "definitions": "A term of type P is a member of this group.",
+      "dependencies": "The group carrier gives the argument type of the representation.",
+      "hypotheses": "Membership alone imposes no centrality restriction.",
+      "nonvacuity": "A generator in a cyclic group is an admissible element.",
+      "quantifiers": "Each choice of element satisfying the test is considered.",
+      "scope_and_credit": "The conditional question applies to any witness of nonvanishing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the identity the order is one.",
+      "clause": "order",
+      "conclusion": "The element order multiplies the square of the degree.",
+      "definitions": "orderOf gives the least positive power producing the identity here.",
+      "dependencies": "Mathlib orderOf uses the group operation on P itself.",
+      "hypotheses": "Finiteness ensures this order is positive.",
+      "nonvacuity": "A generator in the cyclic group of order three has order three.",
+      "quantifiers": "The order is computed for each individual element of P.",
+      "scope_and_credit": "The source asks for order in the group even for a nonfaithful character.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For degree one this reduces to the order dividing the group size.",
+      "clause": "divide",
+      "conclusion": "The product of the order and squared dimension divides the cardinality.",
+      "definitions": "The trace at one is the positive dimension of the representation.",
+      "dependencies": "Module.finrank and Nat.card yield natural numbers for the product and dividend.",
+      "hypotheses": "Positivity permits clearing the denominator without rounding.",
+      "nonvacuity": "The trivial character satisfies the test by Lagrange for every element.",
+      "quantifiers": "The integer divisibility conclusion applies to every preceding choice.",
+      "scope_and_credit": "Paragraph 1097 and the typeset page show a square, unlike the related first power question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8bbf6a01f08b4508cee1316ff0b941f26932bd36a0dc224afc7ef2186bda6bca",
+  "repository": "lean4human/L4H-20261217-170544-1655-ElementOrderCharacterDegreeSquare",
+  "reviewer_operation": "site-review-N2VHSTJ19G_qzghYODxp-rwy7Efyp82eMxWs2bFfiDw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The nine fragments cover the group and odd prime, complex irreducible representation, nonzero character test and order of that element. The positive degree can be squared and multiplied by the order to express the exact divisibility without truncated division.",
+  "source_digest": "8c17c9c0cef65d8c9f27ba67567f200e6ccdf19b2348134368d64b7ab351770f",
+  "target_id": "proposition"
+}

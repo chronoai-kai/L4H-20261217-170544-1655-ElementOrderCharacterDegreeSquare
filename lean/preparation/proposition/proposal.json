@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "p is an odd prime",
+      "id": "prime",
+      "lean_fragment": "p.Prime → Odd p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "finite p-group",
+      "id": "finite",
+      "lean_fragment": "[Group P] [Finite P]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "finite p-group",
+      "id": "group",
+      "lean_fragment": "IsPGroup p P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "complex",
+      "id": "complex",
+      "lean_fragment": "[Module ℂ V] [FiniteDimensional ℂ V]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "irreducible character",
+      "id": "irreducible",
+      "lean_fragment": "ρ.IsIrreducible",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "χ(x) ̸= 0",
+      "id": "support",
+      "lean_fragment": "ρ.character x ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x ∈ P",
+      "id": "element",
+      "lean_fragment": "∀ x : P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the order of x",
+      "id": "order",
+      "lean_fragment": "orderOf x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must divide |P |/χ(1)2",
+      "id": "divide",
+      "lean_fragment": "orderOf x * (Module.finrank ℂ V) ^ 2 ∣ Nat.card P",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-57f8a39defc889071ae21efaf0af0541513cbee8",
+  "reading": {
+    "en": {
+      "contribution": "For elements on which the character is nonzero, can the square of the character degree always be included in the divisibility bound?",
+      "credit": "T. Wilde posed Problem 19.108 in the Kourovka Notebook. His paper on character supports establishes the assertion for groups of nilpotency class at most three and for groups of order at most the ninth power of the prime. Bespoke Labs supplies the catalog entry.",
+      "motivation": "How does the degree of a character restrict the element orders on its support?",
+      "statement": "Let $p$ be an odd prime, $P$ a finite $p$-group and $\\chi$ an irreducible complex character of $P$. If $x\\in P$ and $\\chi(x)\\ne 0$, must the order of $x$ divide $|P|/\\chi(1)^2$?",
+      "title": "Element orders on the support of an irreducible character of a finite p-group"
+    },
+    "zh": {
+      "contribution": "当特征标在某个元素上非零时，该元素的阶与特征标次数的平方相乘，所得的数是否总能整除群阶？",
+      "credit": "T. Wilde 在《考罗夫卡笔记》中提出第 19.108 题。他关于特征标支集的论文已处理幂零类至多为三的情形，也处理了群阶不超过该素数九次方的情形。单题目录由 Bespoke Labs 提供。",
+      "motivation": "特征标的次数怎样限制其支集中元素的阶？",
+      "statement": "设 $p$ 是奇素数，$P$ 是有限 $p$ 群，$\\chi$ 是 $P$ 的一个复不可约特征标。若 $x\\in P$ 且 $\\chi(x)\\ne 0$，则 $x$ 的阶是否一定整除 $|P|/\\chi(1)^2$？",
+      "title": "有限 p 群不可约特征标支集中的元素阶"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-170544-1655-ElementOrderCharacterDegreeSquare",
+  "review_scope": {
+    "boundary_cases": "The prime two is excluded. The degree is positive by irreducibility. The character may be nonfaithful, as in Wilde's Theorem B(4). The faithfulness hypotheses in B(1) and B(2) apply only to those parts. A counterexample must satisfy both restrictions in Theorem C. The target itself places no lower bound on the group order or degree and no upper bound on the nilpotency class.",
+    "correspondence": {
+      "conclusion": "The product of the element order and the square of the character degree divides the group order.",
+      "correspondence": "The typeset Notebook places 2 above the degree. For a positive degree d and element order m, divisibility of the quotient by m means the group order equals m times d squared times an integer. The product form avoids any rounded division.",
+      "definitions": "An irreducible complex character is the trace character of a finite-dimensional irreducible complex representation. Its value at the identity is the complex dimension of the representation.",
+      "hypotheses": "Write $\\chi(1)$ for the degree of the character, the dimension of a representation affording it. The divisibility condition means that $\\operatorname{ord}(x)\\chi(1)^2$ divides $|P|$. The character may have a nontrivial kernel.",
+      "reviewer": "site-review-N2VHSTJ19G_qzghYODxp-rwy7Efyp82eMxWs2bFfiDw",
+      "scope": "Every prime, group, irreducible representation and element satisfying the conditions is quantified. Different equivalent representations give the same character.",
+      "source_statement": "Let P be a finite p-group, where p is an odd prime. Let χ be a complex\nirreducible character of P . If χ(x) ̸= 0 for some x ∈ P , is it true that the order of x\nmust divide |P |/χ(1)2 ?"
+    },
+    "dependencies": "Mathlib IsPGroup, Representation.IsIrreducible, Representation.character, Module.finrank, orderOf and Nat.card.",
+    "domains": "All finite groups of prime-power order for odd primes, including the trivial group. Representations are finite dimensional over the complex numbers.",
+    "nonvacuity": "The trivial character of a cyclic group of odd prime order is nonzero at a generator. In this case the order equals the group order.",
+    "preparer": "site-publication-57f8a39defc889071ae21efaf0af0541513cbee8",
+    "reviewer": "site-review-N2VHSTJ19G_qzghYODxp-rwy7Efyp82eMxWs2bFfiDw",
+    "source_sha256": "8c17c9c0cef65d8c9f27ba67567f200e6ccdf19b2348134368d64b7ab351770f",
+    "target_digest": "936b8283d3926abbe1c00378532cee572a809488f1ce4e2f8f4e52e3f12ec81f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "T. Wilde"
+    ],
+    "locator": "ConjectureBench, kourovka-main-19-108, statement.text, lines 1 to 3 before the signature",
+    "path": "README.md",
+    "prior_credit": "T. Wilde posed Problem 19.108 in the Kourovka Notebook. His paper on character supports establishes the assertion for groups of nilpotency class at most three and for groups of order at most the ninth power of the prime. Bespoke Labs supplies the catalog entry.",
+    "revision": "57f8a39defc889071ae21efaf0af0541513cbee8",
+    "sha256": "8c17c9c0cef65d8c9f27ba67567f200e6ccdf19b2348134368d64b7ab351770f"
+  },
+  "source_digest": "8c17c9c0cef65d8c9f27ba67567f200e6ccdf19b2348134368d64b7ab351770f",
+  "sources": {
+    "README.md": {
+      "sha256": "8c17c9c0cef65d8c9f27ba67567f200e6ccdf19b2348134368d64b7ab351770f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RepresentationTheory.Character\nimport Mathlib.GroupTheory.PGroup\nimport Mathlib.Basic.Complex.Basic\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ), p.Prime → Odd p →\n    ∀ (P : Type*) [Group P] [Finite P], IsPGroup p P →\n      ∀ (V : Type*) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]\n        (ρ : Representation ℂ P V), ρ.IsIrreducible →\n        ∀ x : P, ρ.character x ≠ 0 →\n          orderOf x * (Module.finrank ℂ V) ^ 2 ∣ Nat.card P",
+    "state": "preparing",
+    "target_digest": "936b8283d3926abbe1c00378532cee572a809488f1ce4e2f8f4e52e3f12ec81f"
+  },
+  "target_id": "proposition"
+}
