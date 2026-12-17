@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-170544-1655-ElementOrderCharacterDegreeSquare",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "936b8283d3926abbe1c00378532cee572a809488f1ce4e2f8f4e52e3f12ec81f",
+      "source": {
+        "revision": "57f8a39defc889071ae21efaf0af0541513cbee8",
+        "path": "README.md",
+        "sha256": "8c17c9c0cef65d8c9f27ba67567f200e6ccdf19b2348134368d64b7ab351770f",
+        "authors": [
+          "T. Wilde"
+        ],
+        "locator": "ConjectureBench, kourovka-main-19-108, statement.text, lines 1 to 3 before the signature",
+        "prior_credit": "T. Wilde posed Problem 19.108 in the Kourovka Notebook. His paper on character supports establishes the assertion for groups of nilpotency class at most three and for groups of order at most the ninth power of the prime. Bespoke Labs supplies the catalog entry."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $p$ be an odd prime, $P$ a finite $p$-group and $\\chi$ an irreducible complex character of $P$. If $x\\in P$ and $\\chi(x)\\ne 0$, must the order of $x$ divide $|P|/\\chi(1)^2$?",
+          "title": "Element orders on the support of an irreducible character of a finite p-group",
+          "value": "For elements on which the character is nonzero, can the square of the character degree always be included in the divisibility bound?"
+        },
+        "zh": {
+          "statement": "设 $p$ 是奇素数，$P$ 是有限 $p$ 群，$\\chi$ 是 $P$ 的一个复不可约特征标。若 $x\\in P$ 且 $\\chi(x)\\ne 0$，则 $x$ 的阶是否一定整除 $|P|/\\chi(1)^2$？",
+          "title": "有限 p 群不可约特征标支集中的元素阶",
+          "value": "当特征标在某个元素上非零时，该元素的阶与特征标次数的平方相乘，所得的数是否总能整除群阶？"
+        }
+      }
+    }
+  }
 }
