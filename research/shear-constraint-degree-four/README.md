@@ -12,6 +12,14 @@ Lean verifies that only $0$, $1$ and one further field element $u$ are needed, p
 
 For example, view the two-element counterexample above as a matrix over the four-element field and set $k=0$. At zero and one the second entry of the first column is zero. For $u$ satisfying $u^2+u+1=0$, that entry is $u+u^2=1$, which fails the third check.
 
+## The commutator in the three-step filtration
+
+When the maximal abelian normal subgroup has type $(2,2,1)$ in the degree-four argument, the successive pieces of the filtration have dimensions two, one and two over the prime field. The two selected lifts have the form $1+L$ and $1+R$. The only successive-block map of $L$ is the column from the middle block to the first block, and the only successive-block map of $R$ is the row from the last block to the middle block. Both lifts may also have arbitrary maps from the last block to the first. [Prior filtration argument](https://github.com/lean4human/L4H-20261217-170544-1655-ElementOrderCharacterDegreeSquare/issues/2#issuecomment-7875406283)
+
+Lean checks $L^2=R^2=RL=0$ for these matrices. The commutator $(1+L)(1+R)(1-L)(1-R)$ is $1+LR$. The only possibly nonzero block of $LR$ is the outer product of the column and row. Lean proves that this block is nonzero and has determinant zero when both the column and row are nonzero. Thus it has rank one, which conflicts with the result above that every nonzero scalar multiple of a shear is invertible. The derivation of the filtration and the existence of these two lifts remain part of the group-theoretic argument.
+
+For example, over $\mathbb F_3$, the column $(1,2)^t$ and row $(2,1)$ give the corner with rows $(2,1)$ and $(1,2)$. Direct multiplication of the four lifts gives this corner even when the direct blocks of $L$ and $R$ have rows $(1,0),(2,2)$ and $(2,1),(1,0)$, respectively. Its determinant is zero modulo three.
+
 ## Verification
 
-Run `lean --trust=0 -DwarningAsError=true ShearConstraint.lean` with Lean 4.35.0 and Mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679`. The audits list `propext`, `Classical.choice` and `Quot.sound`. The remaining steps of the degree-four argument and the general frozen target remain open in Lean. Original files in this directory are available under CC BY 4.0. [Frozen target](../../lean/targets/proposition/Target.lean) · [License](https://creativecommons.org/licenses/by/4.0/)
+Run `lean --trust=0 -DwarningAsError=true ShearConstraint.lean` and `lean --trust=0 -DwarningAsError=true TwoPlaneCommutator.lean` with Lean 4.35.0 and Mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679`. The audits list `propext`, `Classical.choice` and `Quot.sound`. The remaining steps of the degree-four argument and the general frozen target remain open in Lean. Original files in this directory are available under CC BY 4.0. [Frozen target](../../lean/targets/proposition/Target.lean) · [License](https://creativecommons.org/licenses/by/4.0/)
